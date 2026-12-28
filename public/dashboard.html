@@ -1,0 +1,229 @@
+
+<div class="app">
+<aside class="sidebar">
+<img class="logo" src="assets/century21-masters-gold.webp" alt="CENTURY 21 Masters">
+<div class="deskname">CREATIVE DESK</div>
+<div class="navlabel">WORKSPACE</div><nav class="nav">
+<button class="active" data-page="dashboard">▦ &nbsp; Overview</button>
+<button data-page="tasks">☷ &nbsp; Task Register</button>
+<button data-page="newtask">＋ &nbsp; New Task</button>
+<button data-page="reports">▤ &nbsp; Weekly Reports</button>
+<button data-page="settings" id="settingsNav">⚙ &nbsp; Admin Settings</button>
+</nav>
+<div class="sidefoot">CENTURY 21 MASTERS<br>Creative Services Operations</div>
+</aside>
+<main class="main">
+<header class="top"><div><div class="kicker">Century 21 Masters · Operations</div><h1 id="pageTitle">Overview & Summary</h1></div><div class="topright"><span id="clock"></span> <button class="btn light small" id="themeToggleBtn" type="button" style="margin-left:8px" aria-pressed="false" title="Switch to the warm light appearance">☼ Light Mode</button> <button class="btn light small" id="signOutBtn" type="button" style="margin-left:8px">Sign Out</button></div></header>
+
+<section class="page active" id="dashboard">
+<div class="world-clock-panel">
+ <div class="world-clock-heading"><div><div class="world-clock-kicker">GLOBAL TEAM CLOCK</div><h2>Time Across Our Offices</h2><p>Live local times for seamless coordination between California and the Philippines.</p></div><div class="live-indicator"><span></span> LIVE CLOCK</div></div>
+ <div class="world-clock-grid">
+  <div class="world-clock-card">
+   <div class="world-clock-top"><span class="clock-dot california"></span><span>CALIFORNIA TIME</span><span class="clock-zone" id="calZone">PT</span></div>
+   <div class="world-clock-time" id="calTime">--:--:-- <small>--</small></div>
+   <div class="world-clock-date" id="calDate">Loading local date…</div>
+   <div class="world-clock-foot"><span>America / Los Angeles</span><span id="calOffset">UTC−07:00</span></div>
+  </div>
+  <div class="world-clock-card">
+   <div class="world-clock-top"><span class="clock-dot philippines"></span><span>PHILIPPINE TIME</span><span class="clock-zone">PHT</span></div>
+   <div class="world-clock-time" id="phTime">--:--:-- <small>--</small></div>
+   <div class="world-clock-date" id="phDate">Loading local date…</div>
+   <div class="world-clock-foot"><span>Asia / Manila</span><span id="phOffset">UTC+08:00</span></div>
+  </div>
+ </div>
+ <div class="world-clock-difference"><span class="difference-icon">↔</span><div><strong id="timeDifference">Calculating time difference…</strong><small id="differenceDetail">California and the Philippines</small></div><span class="difference-note">Automatically adjusts for daylight saving time</span></div>
+</div>
+<div class="panel">
+<div class="panelhead"><div><h2>Reporting Period</h2><div class="hint">Choose a date range to calculate the dashboard and weekly report.</div></div><span class="tag">DATE FILTER</span></div>
+<div class="filters">
+<div class="field"><label for="dateFrom">Date 1 · Start</label><input type="date" id="dateFrom"></div>
+<div class="field"><label for="dateTo">Date 2 · End</label><input type="date" id="dateTo"></div>
+<button class="btn gold" id="applyDates">Generate Summary</button><button class="btn light" id="thisWeek">This Week</button><button class="btn light" id="allDates">All Dates</button>
+</div><div class="footnote" id="rangeLabel">Showing all tasks.</div>
+</div>
+<div class="grid">
+<div class="stat"><div class="statlabel">TOTAL TASKS</div><div class="statnum" id="kTotal">0</div><div class="hint">Requests created in period</div></div>
+<div class="stat"><div class="statlabel">IN PROGRESS</div><div class="statnum" id="kProgress">0</div><div class="hint">Currently being worked on</div></div>
+<div class="stat"><div class="statlabel">COMPLETED</div><div class="statnum" id="kComplete">0</div><div class="hint">Design tasks completed</div></div>
+<div class="stat"><div class="statlabel">COMPLETION RATE</div><div class="statnum" id="kRate">0%</div><div class="hint">Completed ÷ total tasks</div></div>
+</div>
+<div class="grid">
+<div class="stat"><div class="statlabel">PRINT REQUESTS</div><div class="statnum" id="kPrint">0</div><div class="hint">Tasks requiring printing</div></div>
+<div class="stat"><div class="statlabel">PRINTED / DELIVERED</div><div class="statnum" id="kPrinted">0</div><div class="hint">Printing completed</div></div>
+<div class="stat"><div class="statlabel">TOTAL PRINT PIECES</div><div class="statnum" id="kPieces">0</div><div class="hint">Quantity requested</div></div>
+<div class="stat"><div class="statlabel">OVERDUE TASKS</div><div class="statnum" id="kOverdue">0</div><div class="hint">Past due and not completed</div></div>
+</div>
+<div class="panel">
+<div class="panelhead"><div><h2>Executive Performance Indicators</h2><div class="hint">Operational workload and delivery performance for the selected period</div></div><span class="tag">MANAGEMENT VIEW</span></div>
+<div class="exec-grid">
+<div class="exec-card"><div class="statlabel">REQUESTS RECEIVED</div><div class="statnum" id="kReceived">0</div><div class="exec-sub">Based on request date</div></div>
+<div class="exec-card"><div class="statlabel">COMPLETED IN PERIOD</div><div class="statnum" id="kCompletedPeriod">0</div><div class="exec-sub">Based on completion date</div></div>
+<div class="exec-card"><div class="statlabel">CURRENT OPEN WORKLOAD</div><div class="statnum" id="kOpenNow">0</div><div class="exec-sub">All active, unfinished tasks</div></div>
+<div class="exec-card"><div class="statlabel">AVERAGE TURNAROUND</div><div class="statnum" id="kTurnaround">—</div><div class="exec-sub">Completed tasks with valid dates</div></div>
+<div class="exec-card"><div class="statlabel">ON-TIME COMPLETION</div><div class="statnum" id="kOnTime">—</div><div class="exec-sub">Completed tasks with due dates</div></div>
+<div class="exec-card"><div class="statlabel">AWAITING REVIEW</div><div class="statnum" id="kReview">0</div><div class="exec-sub">Potential approval bottleneck</div></div>
+<div class="exec-card"><div class="statlabel">OVERDUE OPEN TASKS</div><div class="statnum" id="kOverdueExec">0</div><div class="exec-sub">Requires follow-up</div></div>
+<div class="exec-card"><div class="statlabel">REVISION VOLUME</div><div class="statnum" id="kRevisions">0</div><div class="exec-sub">Total recorded revisions</div></div>
+</div>
+<div class="hint">Period-based measures use request or completion dates as labelled. Current workload and overdue figures are current snapshots.</div>
+</div>
+<div class="layout2">
+<div class="panel"><div class="panelhead"><div><h2>Requests Received vs Completed</h2><div class="hint">Daily production flow · selected period</div></div></div><div id="flowBars"></div></div>
+<div class="panel"><div class="panelhead"><div><h2>Designer Workload & Output</h2><div class="hint">Assigned workload versus completed in period</div></div></div><div id="designerPerformance"></div></div>
+</div>
+<div class="panel">
+<div class="panelhead"><div><h2>Weekly Management Insights</h2><div class="hint">Rule-based observations calculated from task records</div></div><span class="tag">ACTION POINTS</span></div>
+<div id="managementInsights" class="insight-list"><div class="empty">Insights will appear when task records are available.</div></div>
+</div>
+<div class="layout2">
+<div class="panel"><div class="panelhead"><h2>Task Status Breakdown</h2><span class="hint" id="statusCount">0 tasks</span></div><div id="statusBars"></div></div>
+<div class="panel"><div class="panelhead"><h2>Graphic Work by Category</h2></div><div id="categoryBars"></div></div>
+</div>
+<div class="layout2">
+<div class="panel"><div class="panelhead"><h2>Daily Task Volume</h2><span class="hint">Based on selected period</span></div><div class="chart" id="dailyChart"></div></div>
+<div class="panel"><div class="panelhead"><h2>Print & Payment Overview</h2></div><div id="printBars"></div></div>
+</div>
+<div class="layout2">
+<div class="panel"><div class="panelhead"><h2>Workload by Assigned Designer</h2></div><div id="designerBars"></div></div>
+<div class="panel"><div class="panelhead"><h2>Requests by Agent / Client</h2></div><div id="agentBars"></div></div>
+</div>
+<div class="panel"><div class="panelhead"><h2>Recent Tasks in Reporting Period</h2><button class="btn light small" onclick="showPage('tasks')">Open Task Register</button></div><div class="tablewrap"><table><thead><tr><th>Task</th><th>Agent / Client</th><th>Category</th><th>Status</th><th>Updated</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+</section>
+
+<section class="page" id="newtask">
+<div class="panel"><div class="panelhead"><h2 id="formTitle">Create Task Record</h2><div class="formhead-actions"><span class="hint">System timestamps are recorded automatically.</span><button class="btn light" type="button" id="editBackBtn" onclick="showPage('tasks')" hidden>← Back to Task Register</button></div></div>
+<div class="notice">Select every graphic category that applies. If printing is requested, quantity and payer are required. Update the task status whenever work progresses.</div>
+<form id="taskForm"><input type="hidden" id="editId"><div class="formgrid">
+<div class="field"><label for="taskName">Task / Project Name *</label><input id="taskName" required placeholder="e.g. Smith Open House Flyer"></div>
+<div class="field"><label for="client">Agent / Client Name</label><input id="client" placeholder="Agent or team"></div>
+<div class="field"><label for="assigned">Assigned Designer / Staff</label><select id="assigned"><option value="">Select designer / staff</option></select></div>
+<div class="field"><label for="requestDate">Request Date</label><input type="date" id="requestDate"></div>
+<div class="field"><label for="dueDate">Due Date</label><input type="date" id="dueDate"></div>
+<div class="field"><label for="completedDate">Completion Date</label><input type="date" id="completedDate"></div>
+<div class="field full"><label>Graphic Task Type * (Multiple selection)</label><div class="checks" id="typeChecks">
+<label><input type="checkbox" value="Open House Flyer">Open House Flyer</label><label><input type="checkbox" value="Just Listed Flyer">Just Listed Flyer</label><label><input type="checkbox" value="Business Card">Business Card</label><label><input type="checkbox" value="Postcard">Postcard</label><label><input type="checkbox" value="Brochures">Brochures</label><label><input type="checkbox" value="Open House Sign">Open House Sign</label><label><input type="checkbox" value="For Sale Sign">For Sale Sign</label><label><input type="checkbox" value="Custom Marketing Materials">Custom Marketing Materials</label>
+</div></div>
+<div class="field full"><label>Additional Request</label><div class="inline"><label><input type="checkbox" id="printRequested"> Requested to get printed</label></div></div>
+<div class="field printFields hidden"><label for="pieces">Number of pieces</label><input type="number" min="1" id="pieces" placeholder="e.g. 250"></div>
+<div class="field printFields hidden"><label for="payer">Printing paid by</label><select id="payer"><option value="">Select payer</option><option>Company</option><option>Agent</option></select></div>
+<div class="field printFields hidden"><label for="printStatus">Printing Status</label><select id="printStatus"><option>Not Started</option><option>Sent to Printer</option><option>Printed</option><option>Delivered / Picked Up</option></select></div>
+<div class="field"><label for="status">Task Status</label><select id="status"><option value="Not Started">⚪ Not Started</option><option value="In Progress">🔵 In Progress</option><option value="For Review">🟠 For Review</option><option value="Completed">🟢 Completed</option><option value="Cancelled">🔴 Cancelled</option></select></div>
+<div class="field"><label for="priority">Priority</label><select id="priority"><option>Normal</option><option>High</option><option>Urgent</option></select></div>
+<div class="field"><label for="requestChannel">Request Source</label><select id="requestChannel"><option value="">Select request source</option></select></div>
+<div class="field"><label for="revisionCount">Revision Count</label><input type="number" min="0" id="revisionCount" value="0"></div>
+<div class="field full"><label>Task Details / Progress Notes</label>
+<div id="notesToolbar">
+ <span class="ql-formats"><select class="ql-header"><option selected></option><option value="1"></option><option value="2"></option><option value="3"></option></select></span>
+ <span class="ql-formats"><button class="ql-bold"></button><button class="ql-italic"></button><button class="ql-underline"></button><button class="ql-strike"></button></span>
+ <span class="ql-formats"><button class="ql-list" value="ordered"></button><button class="ql-list" value="bullet"></button><button class="ql-blockquote"></button></span>
+ <span class="ql-formats"><button class="ql-link"></button><button class="ql-clean"></button></span>
+</div>
+<div id="notesEditor"></div>
+<div class="hint" style="margin-top:6px">Use formatting, lists and links. You can paste formatted content directly into the editor.</div></div>
+</div><div class="actions"><button class="btn gold" type="submit" id="saveBtn">Save Task</button><button class="btn light" type="button" onclick="resetForm()">Clear Form</button></div></form></div>
+</section>
+
+<section class="page" id="tasks">
+<div class="panel"><div class="panelhead"><div><h2>Task Register</h2><div class="hint">Manage active work assignments, monitor progress and maintain task records.</div></div><button class="btn gold" onclick="showPage('newtask')">＋ Add Task</button></div>
+<div class="filters" id="taskLogControls" style="margin-bottom:13px">
+<div class="field"><label>Search</label><input id="search" placeholder="Task, agent, designer..."></div>
+<div class="field"><label>Status</label><select id="filterStatus"><option value="">All statuses</option><option>Not Started</option><option>In Progress</option><option>For Review</option><option>Completed</option><option>Cancelled</option></select></div>
+<div class="field"><label>Print Status</label><select id="filterPrint"><option value="">All print statuses</option><option value="requested">Print requested</option><option>Not Started</option><option>Sent to Printer</option><option>Printed</option><option>Delivered / Picked Up</option><option value="none">No print request</option></select></div>
+<div class="field"><label>Assigned Designer</label><input id="filterDesigner" placeholder="Filter designer"></div>
+<div class="field"><label>Graphic Category</label><select id="filterType"><option value="">All categories</option></select></div>
+<div class="field"><label>Priority</label><select id="filterPriority"><option value="">All priorities</option><option>Urgent</option><option>High</option><option>Normal</option></select></div>
+<div class="field"><label>Request Date From</label><input type="date" id="filterFrom"></div>
+<div class="field"><label>Request Date To</label><input type="date" id="filterTo"></div>
+<div class="field"><label>Sort Records</label><select id="taskSort"><option value="workflow">Workflow: Not Started → In Progress → For Review → Completed → Cancelled</option><option value="priority_due">Priority & nearest due date</option><option value="due_asc">Due date: earliest first</option><option value="due_desc">Due date: latest first</option><option value="newest">Newest requests first</option><option value="oldest">Oldest requests first</option><option value="updated">Recently updated</option><option value="status">Status: alphabetical</option><option value="status_desc">Status: reverse alphabetical</option></select></div>
+<button class="btn light" onclick="resetTaskFilters()">Clear Filters</button>
+<button class="btn light" onclick="exportCSV()">Export CSV</button>
+</div>
+<div class="exec-grid" style="margin:4px 0 14px">
+<div class="exec-card"><div class="statlabel">MATCHING TASKS</div><div class="statnum" id="taskMatchCount">0</div></div>
+<div class="exec-card"><div class="statlabel">ACTIVE</div><div class="statnum" id="taskActiveCount">0</div></div>
+<div class="exec-card"><div class="statlabel">FOR REVIEW</div><div class="statnum" id="taskReviewCount">0</div></div>
+<div class="exec-card"><div class="statlabel">OVERDUE</div><div class="statnum" id="taskOverdueCount">0</div></div>
+</div>
+<div class="panelhead" style="margin:10px 0 8px"><div><h3>Active Task Register <span id="taskLiveSync" class="task-live-sync"><i></i> LIVE</span></h3><div class="hint">Tasks currently in progress, awaiting review, not started or cancelled. Updates synchronize automatically.</div></div></div>
+<div class="tablewrap"><table><thead><tr><th>Task / Agent</th><th>Graphic Type(s)</th><th>Designer</th><th><button type="button" class="th-sort" onclick="toggleStatusSort()">Status ↕</button></th><th>Priority</th><th>Due Date</th><th>Actions</th></tr></thead><tbody id="taskRows"></tbody></table></div>
+<div class="panelhead" style="margin:22px 0 8px"><div><h3>Completed Task</h3><div class="hint">Completed assignments are retained separately for reference and record management.</div></div></div>
+<div class="tablewrap"><table><thead><tr><th>Task / Agent</th><th>Graphic Type(s)</th><th>Designer</th><th>Status</th><th>Priority</th><th>Due Date</th><th>Updated</th><th>Actions</th></tr></thead><tbody id="completedTaskRows"></tbody></table></div>
+<div class="footnote">Use View to inspect task details, Edit to update a record, or Delete to remove it (administrator access). Print quantity and payer details remain available in each task record and in reports and CSV export.</div>
+</div></section>
+
+<section class="page" id="reports">
+<div class="panel no-print"><div class="panelhead"><h2>Weekly / Custom Period Report</h2><span class="tag">REPORT BUILDER</span></div>
+<div class="notice">Management-ready reporting of request volume, delivery performance, current workload, risks, designer output and print production. The reporting period is based on task request dates; completion and on-time delivery are measured using recorded completion and due dates.</div>
+<div class="filters">
+<div class="field"><label for="reportFrom">Reporting Period · Start</label><input type="date" id="reportFrom"></div><div class="field"><label for="reportTo">Reporting Period · End</label><input type="date" id="reportTo"></div>
+<div class="field"><label for="reportPreparedBy">Prepared By</label><input id="reportPreparedBy" placeholder="Report preparer"></div><div class="field"><label for="reportSubmittedTo">Submitted To</label><input id="reportSubmittedTo" value="Team Leader & Management"></div>
+<button class="btn gold" id="buildReport">Generate Management Report</button><button class="btn light" id="reportThisWeek">This Week</button><button class="btn light" id="reportLastWeek">Last Week</button>
+<button class="btn light" id="copyReport">Copy Executive Summary</button><button class="btn" onclick="window.print()">Print / Save PDF</button>
+</div></div>
+<div id="reportOutput" class="panel">
+<div class="reporthead"><img src="assets/Pri_Masters_Gold@4x.webp" alt="Century 21 Masters"><div><b>C21 MASTERS — CREATIVE DESK</b><br>Weekly Work & Production Report<br><span id="reportPeriod">Select a date range to generate a report.</span></div></div>
+<div class="report-meta" id="reportMeta"></div>
+<div class="report-section"><h2>1. Executive Summary</h2><div id="reportHighlights" class="summarytext">Generate a report to view the management summary.</div></div>
+<div class="grid report-kpis">
+<div class="stat"><div class="statlabel">REQUESTS RECEIVED</div><div class="statnum" id="rReceived">0</div></div><div class="stat"><div class="statlabel">COMPLETED IN PERIOD</div><div class="statnum" id="rCompleted">0</div></div><div class="stat"><div class="statlabel">OPEN WORKLOAD</div><div class="statnum" id="rOpen">0</div></div><div class="stat"><div class="statlabel">COHORT COMPLETION</div><div class="statnum" id="rRate">0%</div></div>
+</div>
+<div class="layout2 report-section"><div><h2>2. Delivery Performance</h2><div id="reportDelivery" class="summarytext">No report generated.</div></div><div><h2>3. Workload & Status Overview</h2><div id="reportStatus" class="summarytext">No report generated.</div></div></div>
+<div class="layout2 report-section"><div><h2>4. Management Attention & Risks</h2><div id="reportRisks" class="summarytext">No report generated.</div></div><div><h2>5. Production & Print Summary</h2><div id="reportPrint" class="summarytext">No report generated.</div></div></div>
+<div class="panel report-section"><h2>6. Designer / Staff Performance</h2><div id="reportStaff"></div></div>
+<div class="panel report-section"><h2>7. Request Category Breakdown</h2><div id="reportCategories"></div></div>
+<div class="panel report-section"><h2>8. Task Register Detail</h2><div class="tablewrap"><table><thead><tr><th>Task</th><th>Agent / Client</th><th>Category</th><th>Designer</th><th>Status</th><th>Priority</th><th>Request Date</th><th>Due Date</th><th>Completed Date</th><th>Print Qty</th></tr></thead><tbody id="reportRows"><tr><td colspan="10" class="empty">Generate a report to see task details.</td></tr></tbody></table></div></div>
+<div class="footnote">Report methodology: requests are grouped by request date. Completed-in-period counts use recorded completion dates. On-time performance includes only completed tasks with both due and completion dates. Missing dates are excluded from the on-time calculation. Figures reflect the task records available when this report is generated.</div>
+<div class="footnote">Generated from C21 Masters Creative Desk task records. Created and updated timestamps use this device's local time.</div>
+</div>
+</section>
+<section class="page" id="settings">
+<div class="panel"><div class="panelhead"><div><h2>Designer / Staff Directory</h2><div class="hint">Manage names available in task assignment dropdowns.</div></div><span class="tag">ADMIN</span></div>
+<div class="filters"><div class="field"><label>New Designer / Staff</label><input id="newDesigner" placeholder="Full name"></div><button class="btn gold" id="addDesigner" type="button">Add Designer</button></div>
+<div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Name</th><th>Status</th><th>Actions</th></tr></thead><tbody id="designerDirectoryRows"></tbody></table></div></div>
+<div class="panel"><div class="panelhead"><div><h2>Graphic Task Type Options</h2><div class="hint">Add, rename or remove the categories available in the task form. Changes are saved to the MySQL task type catalogue.</div></div><span class="tag">ADMIN</span></div>
+<div class="filters"><div class="field"><label for="newTaskType">New Graphic Task Type</label><input id="newTaskType" placeholder="e.g. Social Media Graphic"></div><button class="btn gold" id="addTaskType" type="button">Add Task Type</button></div>
+<div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Graphic Task Type</th><th>Actions</th></tr></thead><tbody id="taskTypeRows"></tbody></table></div>
+<div class="footnote">Renaming a category updates matching historical task labels. Removing a category hides it from new requests while preserving existing task history.</div></div>
+<div class="panel"><div class="panelhead"><div><h2>Request Source Options</h2><div class="hint">Manage the choices shown in task forms and select the default for new requests.</div></div><span class="tag">ADMIN</span></div>
+<div class="filters"><div class="field"><label for="newRequestSource">Add Request Source</label><input id="newRequestSource" placeholder="e.g. Teams, Phone, Walk-in"></div><button class="btn gold" id="addRequestSource" type="button">Add Source</button></div>
+<div class="formgrid" style="margin-top:12px"><div class="field"><label for="defaultRequestSource">Default Request Source</label><select id="defaultRequestSource"></select></div><div class="field" style="justify-content:end"><button class="btn light" id="saveDefaultRequestSource" type="button">Save Default</button></div></div>
+<div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Request Source</th><th>Default</th><th>Actions</th></tr></thead><tbody id="requestSourceRows"></tbody></table></div>
+<div class="footnote">Initial options: Asana (default), Email, Chat. Existing task records retain their saved source.</div></div>
+<div class="panel"><div class="panelhead"><div><h2>User Accounts</h2><div class="hint">Account records are managed in the server database by an administrator.</div></div></div>
+<div class="notice">Sign-in credentials are stored as secure password hashes in MySQL. The account table is managed server-side.</div>
+<div class="formgrid"><div class="field"><label>Display Name</label><input id="userDisplayName" placeholder="Staff name"></div><div class="field"><label>Username</label><input id="userUsername" placeholder="Unique username"></div><div class="field"><label>Temporary Password</label><input id="userPassword" type="password" placeholder="Set password"></div><div class="field"><label>Role</label><select id="userRole"><option>Designer</option><option>Admin</option></select></div></div>
+<div class="actions"><button class="btn gold" id="addUser" type="button" disabled title="Create accounts in the MySQL users table">Create Account (Server Setup Required)</button></div>
+<div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead><tbody id="userRows"></tbody></table></div></div>
+<div class="panel"><div class="panelhead"><div><h2>Weekly Report Archive</h2><div class="hint">Automatic Friday archive when the app is open; missed weeks are archived on next launch.</div></div><button class="btn light small" id="archiveNow" type="button">Archive Current Week</button></div><div id="archiveRows" class="tablewrap"></div></div>
+<div class="panel"><div class="panelhead"><div><h2>Task Activity History</h2><div class="hint">Audit trail of task creation, edits, status changes and deletion.</div></div></div><div class="filters"><div class="field"><label>Filter task / user / action</label><input id="activitySearch" placeholder="Search activity"></div></div><div class="tablewrap"><table><thead><tr><th>Date & Time</th><th>User</th><th>Action</th><th>Task</th><th>Details</th></tr></thead><tbody id="activityRows"></tbody></table></div></div>
+<div class="panel"><div class="panelhead"><h2>Local Data Backup & Restore</h2></div><div class="notice">JSON backup preserves tasks, staff directory, accounts, report archive and activity history. CSV remains available for spreadsheet analysis.</div><div class="actions"><button class="btn gold" id="backupJson" type="button">Download Full JSON Backup</button><button class="btn light" id="importJsonBtn" type="button">Import JSON Backup</button><input type="file" id="importJsonFile" accept=".json,application/json" class="hidden"></div></div>
+</section>
+<div id="authGate" style="position:fixed;inset:0;background:#202124ed;z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px">
+<div class="panel" style="width:min(440px,100%);padding:28px">
+<div class="kicker">C21 Masters</div><h2 id="authTitle" style="font-size:24px;margin:6px 0 8px">Creative Desk Sign In</h2>
+<p class="hint" id="authHelp">Sign in with your assigned Creative Desk account.</p>
+<div class="field"><label for="loginUser">Username</label><input id="loginUser" autocomplete="username" placeholder="Enter username"></div>
+<div class="field" style="margin-top:12px"><label for="loginPass">Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Enter password"></div>
+<div class="actions"><button class="btn gold" id="authSubmit" type="button">Sign In</button></div>
+<div class="footnote" id="authError" role="status" aria-live="polite"></div>
+<div class="hint" style="margin-top:16px">Your session is protected by the website server. Sign out when using a shared computer.</div>
+</div></div>
+</main></div>
+
+<div class="task-modal-backdrop" id="taskDetailBackdrop" aria-hidden="true">
+ <section class="task-modal" role="dialog" aria-modal="true" aria-labelledby="taskDetailTitle">
+  <header class="task-modal-head">
+   <div><div class="modal-kicker">CENTURY 21 MASTERS · TASK RECORD</div><h2 id="taskDetailTitle">Task Details</h2></div>
+   <button type="button" class="task-modal-close" onclick="closeTaskDetails()">Close ✕</button>
+  </header>
+  <div class="task-modal-body">
+   <div class="task-detail-grid" id="taskDetailFields"></div>
+   <div class="task-notes-wrap"><div class="task-notes-title">Task Details / Progress Notes</div><div class="task-notes-content" id="taskDetailNotes"></div></div>
+   <div class="task-modal-actions"><button type="button" class="btn gold" onclick="closeTaskDetails()">Close</button></div>
+  </div>
+ </section>
+</div>
+
+
+

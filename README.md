@@ -1,93 +1,47 @@
-# React + Vite + Hono + Cloudflare Workers
+# C21 Masters — Creative Desk (React + Vite + Cloudflare Workers + D1)
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/vite-react-template)
+## Architecture
+- React 19 + Vite app shell and build pipeline.
+- Cloudflare Worker API in `src/worker/index.js`.
+- Cloudflare D1 binding: `env.DB`.
+- D1 database: `d1creativedesk` (ID configured in `wrangler.jsonc`).
+- Static production assets are built into `dist/` and served by the Worker Assets binding.
 
-> [!NOTE]
-> This template is no longer maintained. For new projects, use [`react-starter-template`](https://github.com/cloudflare/templates/tree/main/react-starter-template) instead.
+## Important migration note
+This is a React/Vite-hosted compatibility migration. The existing C21 screen markup and its established interaction controller are retained under `public/` and mounted by the React root so the existing task register, dashboard, reports, settings, login, and other interactions are not discarded during the infrastructure conversion. The screen/controller has **not yet been refactored into individual React components/hooks**. That should be a separate staged UI refactor after the D1-backed app is verified.
 
-This template provides a minimal setup for building a React application with TypeScript and Vite, designed to run on Cloudflare Workers. It features hot module replacement, ESLint integration, and the flexibility of Workers deployments.
-
-![React + TypeScript + Vite + Cloudflare Workers](https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/fc7b4b62-442b-4769-641b-ad4422d74300/public)
-
-<!-- dash-content-start -->
-
-🚀 Supercharge your web development with this powerful stack:
-
-- [**React**](https://react.dev/) - A modern UI library for building interactive interfaces
-- [**Vite**](https://vite.dev/) - Lightning-fast build tooling and development server
-- [**Hono**](https://hono.dev/) - Ultralight, modern backend framework
-- [**Cloudflare Workers**](https://developers.cloudflare.com/workers/) - Edge computing platform for global deployment
-
-### ✨ Key Features
-
-- 🔥 Hot Module Replacement (HMR) for rapid development
-- 📦 TypeScript support out of the box
-- 🛠️ ESLint configuration included
-- ⚡ Zero-config deployment to Cloudflare's global network
-- 🎯 API routes with Hono's elegant routing
-- 🔄 Full-stack development setup
-- 🔎 Built-in Observability to monitor your Worker
-
-Get started in minutes with local development or deploy directly via the Cloudflare dashboard. Perfect for building modern, performant web applications at the edge.
-
-<!-- dash-content-end -->
-
-## Getting Started
-
-To start a new project with this template, run:
-
-```bash
-npm create cloudflare@latest -- --template=cloudflare/templates/vite-react-template
-```
-
-A live deployment of this template is available at:
-[https://react-vite-template.templates.workers.dev](https://react-vite-template.templates.workers.dev)
-
-## Development
-
-Install dependencies:
-
+## Install
 ```bash
 npm install
 ```
 
-Start the development server with:
-
+## Local development
+Terminal 1 (Worker + D1 local/remote binding):
+```bash
+npm run dev:worker
+```
+Terminal 2 (Vite):
 ```bash
 npm run dev
 ```
+Open `http://localhost:5173`. Vite proxies `/api` to the Worker at port 8787.
 
-Your application will be available at [http://localhost:5173](http://localhost:5173).
-
-## Production
-
-Build your project for production:
-
+## Build and deploy
 ```bash
 npm run build
+npx wrangler login
+npm run deploy
 ```
 
-Preview your build locally:
-
+## D1 commands
 ```bash
-npm run preview
+npm run db:info
+npm run db:tables
 ```
+Only apply `database/schema.sql` to an empty database or after taking a backup and reviewing existing tables. Do not blindly re-run schema setup on production data.
 
-Deploy your project to Cloudflare Workers:
+## API health check
+The Worker supports `/api?action=health`. After deploy, open:
+`https://creativedeskc21.<your-subdomain>.workers.dev/api?action=health`
 
-```bash
-npm run build && npm run deploy
-```
-
-Monitor your workers:
-
-```bash
-npx wrangler tail
-```
-
-## Additional Resources
-
-- [Cloudflare Workers Documentation](https://developers.cloudflare.com/workers/)
-- [Vite Documentation](https://vitejs.dev/guide/)
-- [React Documentation](https://reactjs.org/)
-- [Hono Documentation](https://hono.dev/)
+A successful health response confirms the Worker route responds; use the app login and create/edit/delete workflow plus D1 queries to verify actual persistence.
