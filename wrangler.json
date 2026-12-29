@@ -1,7 +1,6 @@
-
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "creativedeskc21",
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "c21creativedesk",
   "main": "./src/worker/index.js",
   "compatibility_date": "2026-12-29",
   "assets": {
